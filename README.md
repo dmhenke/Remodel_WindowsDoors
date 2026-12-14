@@ -1,9 +1,11 @@
 # Remodel bid comparison
 
-Static page with two tabs:
+Static page with four tabs:
 
 - **Windows & doors**: window and door bids compared opening by opening (required size and operation, each bidder's drawing, price, match status, U-factor).
-- **HVAC / heat pumps** (`#hvac`): heat pump bids checked requirement by requirement against the Skyline ductless spec (cassettes and floor units only). Shows each bidder's own spec sheet or quote, quoted price, and a meets / caveat / fails / not-documented status per requirement.
+- **Ducted heat pump** (`#ducted`): ducted requirements and bids.
+- **Dual fuel vs HP only** (`#dualfuel`): 20-yr Monte Carlo comparison of a 3 t heat pump with a gas furnace vs with an electric heat kit. Content lives in `dualfuel.html` (also viewable on its own) and is loaded into the tab.
+- **HVAC / heat pumps, ductless (superseded)** (`#hvac`): heat pump bids checked requirement by requirement against the Skyline ductless spec (cassettes and floor units only). Shows each bidder's own spec sheet or quote, quoted price, and a meets / caveat / fails / not-documented status per requirement.
 
 ## Publish with GitHub Pages
 1. Copy `index.html`, `img/` and `.nojekyll` to the repository root and push to `main`.
