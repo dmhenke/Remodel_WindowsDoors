@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual Fuel vs Heat Pump Only · Skyline</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--surface:#fcfcfb;--surface-2:#f0efeb;--line:#e3e1db;--line-strong:#cfccc4;--text:#0b0b0b;--text-2:#52514e;--text-3:#7a7873;--good:#0ca30c;--critical:#d03b3b;--warning:#fab219;--accent:#2a78d6;--radius:10px}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121211;--surface:#1a1a19;--surface-2:#232321;--line:#2f2e2b;--line-strong:#45443f;--text:#f0efec;--text-2:#c3c2b7;--text-3:#94928a;--accent:#3987e5}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+header.top{padding:24px 0 20px} h1{font-size:28px;line-height:1.2;margin:0 0 6px} h2{font-size:19px;margin:0 0 4px}
+.sub{color:var(--text-2);margin:0;max-width:760px} .meta{color:var(--text-3);font-size:13px;margin-top:8px}
+section{margin:24px 0} .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.lede{color:var(--text-2);font-size:14px;margin:0 0 14px} .tablewrap{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--text-3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.plnotes{margin:12px 0 0;padding-left:20px;color:var(--text-2);font-size:13.5px} .plnotes li{margin:4px 0} .plnotes ul{padding-left:18px;margin:4px 0}
+footer{color:var(--text-3);font-size:13px;padding:24px 0 48px}
+</style>
+<style id="df-style">
+#dualfuel-content .best{border:2px solid var(--good)}
+#dualfuel-content td.num,#dualfuel-content th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dualfuel-content .ci{color:var(--text-3);font-size:12px;white-space:nowrap}
+#dualfuel-content .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 4px}
+#dualfuel-content .kpi{background:var(--surface-2);border-radius:8px;padding:12px 14px}
+#dualfuel-content .kpi b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+#dualfuel-content .kpi span{color:var(--text-2);font-size:13px}
+#dualfuel-content .dfchart{width:100%;max-width:720px;height:auto;display:block;margin-top:12px}
+#dualfuel-content .dfchart .gl{stroke:var(--line);stroke-width:1}
+#dualfuel-content .dfchart .xo{stroke:var(--text-3);stroke-dasharray:4 4;stroke-width:1}
+#dualfuel-content .dfchart .ax{fill:var(--text-3);font-size:11px}
+#dualfuel-content .dfchart polyline{fill:none;stroke-width:2.5;stroke-linejoin:round}
+#dualfuel-content .s-hp{stroke:#2a78d6} #dualfuel-content .s-gas{stroke:#eb6834} #dualfuel-content .s-off{stroke:#1baf7a;stroke-dasharray:6 4}
+#dualfuel-content .b-df{fill:#eb6834} #dualfuel-content .b-hp{fill:#2a78d6}
+#dualfuel-content .lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--text-2);margin-top:8px}
+#dualfuel-content .lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+#dualfuel-content tr.pick td{background:var(--surface-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="dualfuel-content">
+  <header class="top">
+    <h1>Dual fuel vs heat pump only</h1>
+    <p class="sub">Same ducted 3 t Daikin DH9VSA361 (or Amana AZV9SA361) in both cases. The only difference is the indoor side: a modulating gas furnace with a cased coil (dual fuel), or a variable-speed air handler with a 10 kW electric heat kit (heat pump only). Cooling is identical, so this compares heating cost, first cost, carbon and outage resilience.</p>
+    <div class="meta">Updated 2026-12-14 · Monte Carlo, 10,000 draws over 400 synthetic Salt Lake City weather years · 2026 RMP and Enbridge tariffs · ranges are 95% intervals · model: <code>2484_Skyline_DualFuel_vs_HP_Model.R</code> (base R, project folder)</div>
+  </header>
+
+  <section class="panel best" aria-labelledby="dfbl">
+    <h2 id="dfbl">Bottom line: keep dual fuel, and set the outdoor lockout near 40 °F, not 0–10 °F</h2>
+    <p class="lede">At 2026 tariffs, delivered gas heat costs about <b>$11.0 per MMBtu</b>. The heat pump only beats that above about <b>43 °F</b>, so the cheapest way to run a dual-fuel system is to let the furnace carry most winter hours. Dual fuel comes out ahead, but only modestly. Its strongest case is outage resilience.</p>
+    <div class="kpis">
+      <div class="kpi"><b>−$1,230</b><span>20-yr cost, dual fuel minus HP only (−$5,470 to +$1,970). Dual fuel is cheaper in 75% of draws</span></div>
+      <div class="kpi"><b>−$115/yr</b><span>Year-1 heating bill difference (−$239 to −$35): $457 vs $573</span></div>
+      <div class="kpi"><b>≈ $0</b><span>Net extra first cost after rebates (−$1,610 to +$1,420). The ≈ $2,540 in dual-fuel rebates covers the furnace premium</span></div>
+      <div class="kpi"><b>4–10 vs 88</b><span>kWh/day of battery to heat the house on a 5 °F day: furnace blower vs heat pump only</span></div>
+    </div>
+    <ul class="plnotes">
+      <li><b>Economics are close.</b> Over 20 years the median saving is about 8% of total heating cost. It disappears if gas would otherwise not be in the house: with the $81/yr meter fee charged to the furnace, the result is a coin flip (48% of draws favor dual fuel).</li>
+      <li><b>Carbon is a draw on today's grid.</b> RMP's energy mix is coal-heavy, so economic dual fuel emits +0.12 t CO₂e/yr more than heat pump only (−0.64 to +0.85). Running the heat pump first (furnace only ≤ 5 °F) is the lowest-carbon option, at about +$2,300 over 20 years compared with economic switching.</li>
+      <li><b>Resilience decides it.</b> You want battery backup with whole-house islanding through the Sol-Ark. A modulating furnace needs ~150–400 W. The heat pump needs ~3.7 kW average on a 5 °F day, and the 10 kW strip must be locked out on battery.</li>
+      <li><b>Correction to the model-search page:</b> its "0–10 °F switchover" note was written for carbon, not cost. For lowest bills at current tariffs, use the economic lockout of ~40 °F (95% range 30–60 °F). A 30 °F lockout keeps about one-third of the saving.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfcmp">
+    <h2 id="dfcmp">Configurations compared</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Item</th><th>Heat pump only</th><th>Dual fuel</th></tr></thead>
+      <tbody>
+        <tr><td>Outdoor unit</td><td colspan="2">Daikin DH9VSA361 3 t, R-32 (34,200 Btu/h at 5 °F, COP 2.40; 34,200 cooling at 95 °F)</td></tr>
+        <tr><td>Indoor unit</td><td>Variable-speed communicating air handler, matched coil</td><td>Daikin/Amana 96–97% modulating furnace (~40k input, high-altitude kit) + cased coil</td></tr>
+        <tr><td>Backup heat</td><td>10 kW electric heat kit, 60 A 240 V circuit; locked out above ~10 °F and on battery</td><td>Furnace. No heat kit and no 60 A circuit</td></tr>
+        <tr><td>Below the heat pump's capacity</td><td>Strip makes up the gap (≈ 24 h/yr ≤ 5 °F)</td><td>Furnace takes the whole load (heat pump off)</td></tr>
+        <tr><td>Defrost tempering</td><td>Strip heat</td><td>Furnace</td></tr>
+        <tr><td>Venting / gas</td><td>None</td><td>2-pipe PVC sidewall or roof vent, gas branch to Mech 002, condensate</td></tr>
+        <tr><td>A2L safety</td><td>Factory leak sensor in the air handler</td><td>Coil leak sensor wired to the furnace blower; coil + furnace listed together (UL 60335-2-40)</td></tr>
+        <tr><td>Rebates</td><td>RMP heat-pump conversion rebates target electric-resistance homes; gas-heated homes use the dual-fuel measure, so modeled as $0</td><td>RMP dual fuel, AHRI-rated, $1,450 + Enbridge ThermWise full-system tier, $1,000–1,200</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="dfprice">
+    <h2 id="dfprice">Why the furnace wins on cost below ~43 °F</h2>
+    <p class="lede">Delivered heat cost per MMBtu, using median model inputs and 2026 tariffs. The heat pump COP includes field derating (charge, static pressure, defrost and cycling). Its seasonal COP comes out at <b>2.84</b> (2.49–3.26), which is consistent with HSPF2 10 (Region IV) for a unit in colder Region V.</p>
+    <svg class="dfchart" viewBox="0 0 640 300" role="img" aria-label="Delivered heat cost per MMBtu versus outdoor temperature: heat pump at the standard rate crosses gas at about 43 °F; heat pump on the time-of-use off-peak rate is below gas above about 5 °F">
+<line class="gl" x1="56" x2="620" y1="260.0" y2="260.0"/><text class="ax" x="50" y="264.0" text-anchor="end">$0</text><line class="gl" x1="56" x2="620" y1="219.3" y2="219.3"/><text class="ax" x="50" y="223.3" text-anchor="end">$4</text><line class="gl" x1="56" x2="620" y1="178.7" y2="178.7"/><text class="ax" x="50" y="182.7" text-anchor="end">$8</text><line class="gl" x1="56" x2="620" y1="138.0" y2="138.0"/><text class="ax" x="50" y="142.0" text-anchor="end">$12</text><line class="gl" x1="56" x2="620" y1="97.3" y2="97.3"/><text class="ax" x="50" y="101.3" text-anchor="end">$16</text><line class="gl" x1="56" x2="620" y1="56.7" y2="56.7"/><text class="ax" x="50" y="60.7" text-anchor="end">$20</text><line class="gl" x1="56" x2="620" y1="16.0" y2="16.0"/><text class="ax" x="50" y="20.0" text-anchor="end">$24</text><text class="ax" x="56.0" y="276" text-anchor="middle">-10 °F</text><text class="ax" x="142.8" y="276" text-anchor="middle">0 °F</text><text class="ax" x="229.5" y="276" text-anchor="middle">10 °F</text><text class="ax" x="316.3" y="276" text-anchor="middle">20 °F</text><text class="ax" x="403.1" y="276" text-anchor="middle">30 °F</text><text class="ax" x="489.8" y="276" text-anchor="middle">40 °F</text><text class="ax" x="576.6" y="276" text-anchor="middle">50 °F</text>
+<line class="xo" x1="513.3" x2="513.3" y1="16" y2="260"/><text class="ax" x="517.3" y="28">≈43 °F break-even</text>
+<polyline class="s-gas" points="56.0,148.5 99.4,148.5 142.8,148.5 186.2,148.5 229.5,148.5 272.9,148.5 316.3,148.5 359.7,148.5 403.1,148.5 446.5,148.5 489.8,148.5 533.2,148.5 576.6,148.5 620.0,148.5"/><polyline class="s-hp" points="56.0,33.1 99.4,54.2 142.8,66.5 186.2,78.9 229.5,91.5 272.9,97.0 316.3,104.7 359.7,112.7 403.1,124.4 446.5,131.8 489.8,143.2 533.2,152.8 576.6,155.0 620.0,156.1"/><polyline class="s-off" points="56.0,120.2 99.4,133.2 142.8,140.7 186.2,148.4 229.5,156.2 272.9,159.6 316.3,164.2 359.7,169.2 403.1,176.4 446.5,181.0 489.8,188.0 533.2,194.0 576.6,195.3 620.0,196.0"/>
+<text class="ax" x="56" y="296">Outdoor temperature</text>
+</svg>
+    <div class="lg"><span><i style="background:#2a78d6"></i>Heat pump, Schedule 1 (winter tier 2)</span><span><i style="background:#eb6834"></i>Gas furnace, Enbridge GS winter</span><span><i style="background:#1baf7a"></i>Heat pump, TOU off-peak</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="num">Outdoor</th><th class="num">Field COP</th><th class="num">Heat pump $/MMBtu</th><th class="num">Gas $/MMBtu</th><th class="num">Electric strip $/MMBtu</th><th class="num">HP, TOU off-peak</th><th class="num">HP, TOU on-peak</th></tr></thead>
+      <tbody>
+        <tr><td class="num">5 °F</td><td class="num">2.14</td><td class="num">17.81</td><td class="num">10.97</td><td class="num">38.06</td><td class="num">10.98</td><td class="num">49.40</td></tr>
+        <tr><td class="num">17 °F</td><td class="num">~2.4</td><td class="num">~15.8</td><td class="num">10.97</td><td class="num">38.06</td><td class="num">~9.7</td><td class="num">~43.8</td></tr>
+        <tr><td class="num">30 °F</td><td class="num">2.85</td><td class="num">13.34</td><td class="num">10.97</td><td class="num">38.06</td><td class="num">8.22</td><td class="num">36.98</td></tr>
+        <tr><td class="num">40 °F</td><td class="num">3.31</td><td class="num">11.49</td><td class="num">10.97</td><td class="num">38.06</td><td class="num">7.08</td><td class="num">31.85</td></tr>
+        <tr><td class="num">47 °F</td><td class="num">~3.6</td><td class="num">~10.5</td><td class="num">10.97</td><td class="num">38.06</td><td class="num">~6.5</td><td class="num">~29.2</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plnotes">
+      <li>Electricity: RMP Schedule 1 after the 7/31/2026 general rate case order, winter 8.70¢ (first 400 kWh) / 11.09¢ (over 400 kWh), plus riders (modeled +3–20%) and taxes. Heating kWh fall mostly in the upper tier.</li>
+      <li>Gas: Enbridge GS winter $9.43/Dth (first 45 Dth), summer $7.91, plus taxes, at 93–97% AFUE and 1–2 kWh/MMBtu of inducer power.</li>
+      <li><b>TOU changes the picture.</b> On the Schedule 1 TOU rider (off-peak 6.61¢ winter), heat-pump heat is cheaper than gas at every temperature above ~5 °F. Using the furnace only during the 6–10 pm weekday peak saves a further −$700 over 20 years versus heat pump only on TOU (−$3,000 to +$1,380). Whether TOU suits the whole house depends on cooking, EV charging and summer on-peak cooling, so it needs its own whole-house check, ideally with the battery covering the peak.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfann">
+    <h2 id="dfann">Annual heating energy and cost (year 1)</h2>
+    <p class="lede">The heat delivered is the same for every option: <b>42.9 MMBtu/yr</b> (31.6–56.1). The synthetic weather averages 5,130 HDD65, with ~24 h/yr at or below 5 °F.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Option</th><th class="num">Heat-pump kWh</th><th class="num">Strip / inducer kWh</th><th class="num">Gas Dth</th><th class="num">Heat from gas</th><th class="num">Year-1 cost</th><th class="num">t CO₂e/yr</th></tr></thead>
+      <tbody>
+        <tr><td>Heat pump only</td><td class="num">4,260 <span class="ci">3,050–5,800</span></td><td class="num">152 <span class="ci">8–344</span></td><td class="num">0</td><td class="num">0%</td><td class="num">$573 <span class="ci">402–796</span></td><td class="num">2.62 <span class="ci">1.67–3.98</span></td></tr>
+        <tr class="pick"><td><b>Dual fuel, economic switchover</b> (≈ 40 °F)</td><td class="num">440 <span class="ci">0–2,020</span></td><td class="num">53 <span class="ci">24–89</span></td><td class="num">38.4 <span class="ci">18.6–55.1</span></td><td class="num">87% <span class="ci">43–100</span></td><td class="num">$457 <span class="ci">335–606</span></td><td class="num">2.77 <span class="ci">1.98–3.75</span></td></tr>
+        <tr><td>Dual fuel, fixed 40 °F lockout</td><td class="num">1,050 <span class="ci">670–1,580</span></td><td class="num">44 <span class="ci">26–70</span></td><td class="num">31.4 <span class="ci">21.6–42.9</span></td><td class="num">70% <span class="ci">58–79</span></td><td class="num">$467 <span class="ci">344–618</span></td><td class="num">2.66 <span class="ci">1.93–3.57</span></td></tr>
+        <tr><td>Dual fuel, 30 °F lockout</td><td class="num">2,330 <span class="ci">1,650–3,200</span></td><td class="num">24 <span class="ci">11–44</span></td><td class="num">17.7 <span class="ci">9.0–28.3</span></td><td class="num">39% <span class="ci">23–54</span></td><td class="num">$491 <span class="ci">361–650</span></td><td class="num">2.54 <span class="ci">1.76–3.53</span></td></tr>
+        <tr><td>Dual fuel, heat pump first (furnace ≤ 5 °F)</td><td class="num">4,180 <span class="ci">3,010–5,650</span></td><td class="num">0 <span class="ci">0–5</span></td><td class="num">0.9 <span class="ci">0.1–4.4</span></td><td class="num">2% <span class="ci">0–9</span></td><td class="num">$554 <span class="ci">391–766</span></td><td class="num">2.56 <span class="ci">1.64–3.84</span></td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plnotes"><li>Cooling (identical hardware) and the gas meter fee are excluded here. The gas fee is counted only in the "furnace is the only gas load" case below. CO₂e uses 0.45–0.75 kg/kWh for RMP and 58–69 kg/MMBtu for gas, including upstream methane.</li></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfnpv">
+    <h2 id="dfnpv">20-year cost (first cost net of rebates + energy + extra maintenance)</h2>
+    <p class="lede">Nominal dollars discounted at 3–6%. Electricity escalates 2–5%/yr and gas 0–5%/yr. Dual fuel carries $40–150/yr of extra furnace service. Negative differences mean dual fuel is cheaper.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Comparison</th><th class="num">Dual fuel minus HP only</th><th class="num">Draws favoring dual fuel</th></tr></thead>
+      <tbody>
+        <tr class="pick"><td><b>Economic switchover</b> (gas service in the house anyway)</td><td class="num">−$1,230 <span class="ci">−5,470 to +1,970</span></td><td class="num">75%</td></tr>
+        <tr><td>Fixed 40 °F lockout</td><td class="num">−$1,010 <span class="ci">−4,580 to +2,020</span></td><td class="num">73%</td></tr>
+        <tr><td>Fixed 30 °F lockout</td><td class="num">−$360 <span class="ci">−3,230 to +2,030</span></td><td class="num">61%</td></tr>
+        <tr><td>Heat pump first (furnace ≤ 5 °F)</td><td class="num">+$1,060 <span class="ci">−850 to +2,980</span></td><td class="num">14%</td></tr>
+        <tr><td>Economic, but the furnace is the only gas appliance ($6.75/mo meter fee)</td><td class="num">+$120 <span class="ci">−4,250 to +3,540</span></td><td class="num">48%</td></tr>
+        <tr><td>Economic, and HP only also wins the $1,600 RMP cold-climate rebate</td><td class="num">+$370 <span class="ci">−3,870 to +3,570</span></td><td class="num">42%</td></tr>
+        <tr><td>Both on the TOU rider; furnace covers 6–10 pm weekdays</td><td class="num">−$700 <span class="ci">−3,000 to +1,380</span></td><td class="num">73%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="lede" style="margin-top:16px">Distribution of the 20-year difference (economic switchover), 10,000 draws:</p>
+    <svg class="dfchart" viewBox="0 0 640 220" role="img" aria-label="Histogram of the 20-year cost difference, dual fuel minus heat pump only; 75 percent of draws fall below zero, meaning dual fuel is cheaper"><rect class="b-df" x="21.0" y="190.0" width="23.0" height="0.0"/><rect class="b-df" x="46.0" y="189.9" width="23.0" height="0.1"/><rect class="b-df" x="71.0" y="189.8" width="23.0" height="0.2"/><rect class="b-df" x="96.0" y="189.4" width="23.0" height="0.6"/><rect class="b-df" x="121.0" y="187.2" width="23.0" height="2.8"/><rect class="b-df" x="146.0" y="182.5" width="23.0" height="7.5"/><rect class="b-df" x="171.0" y="168.2" width="23.0" height="21.8"/><rect class="b-df" x="196.0" y="147.2" width="23.0" height="42.8"/><rect class="b-df" x="221.0" y="105.5" width="23.0" height="84.5"/><rect class="b-df" x="246.0" y="65.3" width="23.0" height="124.7"/><rect class="b-df" x="271.0" y="22.6" width="23.0" height="167.4"/><rect class="b-df" x="296.0" y="20.0" width="23.0" height="170.0"/><rect class="b-hp" x="321.0" y="65.7" width="23.0" height="124.3"/><rect class="b-hp" x="346.0" y="129.1" width="23.0" height="60.9"/><rect class="b-hp" x="371.0" y="172.9" width="23.0" height="17.1"/><rect class="b-hp" x="396.0" y="187.8" width="23.0" height="2.2"/><rect class="b-hp" x="421.0" y="189.8" width="23.0" height="0.2"/><rect class="b-hp" x="446.0" y="190.0" width="23.0" height="0.0"/><rect class="b-hp" x="471.0" y="190.0" width="23.0" height="0.0"/><rect class="b-hp" x="496.0" y="190.0" width="23.0" height="0.0"/><rect class="b-hp" x="521.0" y="190.0" width="23.0" height="0.0"/><rect class="b-hp" x="546.0" y="190.0" width="23.0" height="0.0"/><rect class="b-hp" x="571.0" y="190.0" width="23.0" height="0.0"/><rect class="b-hp" x="596.0" y="190.0" width="23.0" height="0.0"/><line class="xo" x1="320.0" x2="320.0" y1="10" y2="190"/><text class="ax" x="20.0" y="208" text-anchor="middle">−$12k</text><text class="ax" x="120.0" y="208" text-anchor="middle">−$8k</text><text class="ax" x="220.0" y="208" text-anchor="middle">−$4k</text><text class="ax" x="320.0" y="208" text-anchor="middle">$0k</text><text class="ax" x="420.0" y="208" text-anchor="middle">+$4k</text><text class="ax" x="520.0" y="208" text-anchor="middle">+$8k</text><text class="ax" x="620.0" y="208" text-anchor="middle">+$12k</text><text class="ax" x="314.0" y="22" text-anchor="end">dual fuel cheaper (75%)</text><text class="ax" x="326.0" y="22">HP only cheaper (25%)</text></svg>
+    <ul class="plnotes">
+      <li>Absolute 20-year heating cost: HP only $14,740 (10,990–20,120); dual fuel, economic $13,450 (10,210–17,710).</li>
+      <li>This reverses the v3 lifecycle model, which had all-electric ~$2.8k cheaper. Three things changed: the 2026 RMP rate case raised winter tier 2 from 10.63¢ to 11.09¢; the heat pump now gets no RMP rebate when it replaces gas heat; and the COP is field-derated (seasonal 2.84 rather than rated values).</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfcap">
+    <h2 id="dfcap">First cost of the indoor side (contractor price, installed increment)</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Item</th><th class="num">Median</th><th class="num">95% interval</th></tr></thead>
+      <tbody>
+        <tr><td>HP only: air handler + 10 kW kit + 60 A circuit</td><td class="num">$4,320</td><td class="num">$3,440–5,300</td></tr>
+        <tr><td>Dual fuel: furnace + cased coil + venting + gas branch + extra labor</td><td class="num">$6,670</td><td class="num">$5,430–7,980</td></tr>
+        <tr><td>Dual-fuel rebates (RMP $1,450 AHRI-rated or $700 otherwise; Enbridge $1,000–1,200)</td><td class="num">−$2,540</td><td class="num">−$1,760 to −2,640</td></tr>
+        <tr class="pick"><td><b>Net extra first cost of dual fuel</b></td><td class="num"><b>−$140</b></td><td class="num">−$1,610 to +$1,420</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plnotes"><li>Equipment is marked up 20–50% to contractor price. Both rebates require contractor installation, an AHRI-rated outdoor unit + coil + furnace match and an existing home, with RMP applications due within 180 days and Enbridge within 6 months. The Utah HEAR/HOMES program is still on hold, and §25C ended 12/31/2025.</li></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfout">
+    <h2 id="dfout">Outage: battery energy to keep the house heated</h2>
+    <p class="lede">For an outage the internal gains are mostly gone, so this uses a 65 °F balance point and the median heat-loss coefficient (445 Btu/h·°F).</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th class="num">Daily mean outdoor</th><th class="num">Heat load</th><th class="num">HP only, avg kW</th><th class="num">HP only, kWh/day</th><th class="num">Furnace (blower + inducer + controls), kWh/day</th></tr></thead>
+      <tbody>
+        <tr><td class="num">32 °F</td><td class="num">14,700 Btu/h</td><td class="num">1.47</td><td class="num">35</td><td class="num">4–10</td></tr>
+        <tr><td class="num">25 °F</td><td class="num">17,800</td><td class="num">2.00</td><td class="num">48</td><td class="num">4–10</td></tr>
+        <tr><td class="num">15 °F</td><td class="num">22,300</td><td class="num">2.76</td><td class="num">66</td><td class="num">4–10</td></tr>
+        <tr><td class="num">5 °F</td><td class="num">26,700</td><td class="num">3.69</td><td class="num">88</td><td class="num">4–10</td></tr>
+        <tr><td class="num">−5 °F</td><td class="num">31,200</td><td class="num">5.72 (strip running)</td><td class="num">137</td><td class="num">4–10</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plnotes">
+      <li>A ~30 kWh battery runs the furnace for about 3–8 days, but heat pump only for under 1 day on a typical January day and about 8 hours at 5 °F.</li>
+      <li>A furnace on a hybrid inverter needs a solid neutral-to-ground bond in island mode (flame rectification) and a pure-sine output. Test it at commissioning.</li>
+      <li>Gas is not outage-proof: it depends on Enbridge pressure, which is very reliable in SLC but not guaranteed in a seismic event.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfsens">
+    <h2 id="dfsens">What moves the answer</h2>
+    <p class="lede">Median 20-year difference (economic dual fuel minus HP only) when each input is in its lowest vs highest third.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Input</th><th class="num">Low third</th><th class="num">High third</th></tr></thead>
+      <tbody>
+        <tr><td>Gas escalation (0–5%/yr)</td><td class="num">−$2,260</td><td class="num">−$170</td></tr>
+        <tr><td>Electric escalation (2–5%/yr)</td><td class="num">−$350</td><td class="num">−$2,170</td></tr>
+        <tr><td>RMP rider level</td><td class="num">−$650</td><td class="num">−$1,810</td></tr>
+        <tr><td>Furnace price</td><td class="num">−$1,820</td><td class="num">−$680</td></tr>
+        <tr><td>Gas price level</td><td class="num">−$1,710</td><td class="num">−$800</td></tr>
+        <tr><td>Inverter part-load COP gain</td><td class="num">−$1,550</td><td class="num">−$940</td></tr>
+        <tr><td>Balance point / heat-loss coefficient / discount rate / markup</td><td class="num" colspan="2">each moves the result by &lt; $400</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plnotes"><li>No single input flips the sign at its median. Only the combination of fast gas escalation, slow electric escalation and a costly furnace makes heat pump only cheaper.</li></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfdo">
+    <h2 id="dfdo">What to specify</h2>
+    <ul class="plnotes">
+      <li><b>Equipment:</b> DH9VSA361 (or AZV9SA361) + the smallest Daikin/Amana 96–97% modulating furnace with a high-altitude kit + matched cased coil + communicating thermostat (Daikin One+). Get the <b>AHRI certificate for the exact three-piece match</b>, since both rebates depend on it.</li>
+      <li><b>Switchover control:</b> set the outdoor balance point / heat-pump lockout to <b>~40 °F</b> for lowest cost (economic optimum 42 °F, 95% range 30–60 °F). Lower it toward 5 °F if carbon matters more than ~$115/yr, or if a future rate change or PV export credit makes electricity cheaper. Re-check after each RMP or Enbridge rate change.</li>
+      <li><b>No electric heat kit</b> in the dual-fuel design, and no 60 A circuit. That frees electrical service capacity for an EV, induction cooking and the battery.</li>
+      <li><b>Outage mode:</b> wire the furnace to the Sol-Ark backed loads panel. Lock out the heat pump on battery below ~25 °F.</li>
+      <li><b>If gas would serve only the furnace</b> (no gas range, water heater or fireplace), the economics are neutral. The case then rests on resilience alone.</li>
+      <li>Ask Design Comfort and Lucas to bid exactly this match and to show the switchover setting on their proposals.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfass">
+    <h2 id="dfass">Model inputs and limits</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Input</th><th>Value (distribution)</th></tr></thead>
+      <tbody>
+        <tr><td>Weather</td><td>400 synthetic years from SLC airport 1991–2020 monthly normals with AR(1) daily anomalies and a cold winter tail; site offset ±1.5 °F for the east bench. Mean 5,130 HDD65 (SD 330); 24 h/yr ≤ 5 °F</td></tr>
+        <tr><td>Heat load</td><td>UA 445 Btu/h·°F (SD 22), from 31,300 Btu/h at 5 °F; annual balance point 56–63 °F</td></tr>
+        <tr><td>Heat pump</td><td>Daikin DH9VSA361 expanded heating table (COP 4.34 / 2.77 / 2.40 / 2.15 at 47 / 17 / 5 / −5 °F); capacity × 0.96 altitude × 0.92–1.03; field COP × 0.80–0.95; defrost −5 to −15% at 25–35 °F; cycling loss below 30% load</td></tr>
+        <tr><td>Furnace</td><td>93–97% AFUE; 1–2 kWh/MMBtu inducer power</td></tr>
+        <tr><td>Prices</td><td>RMP Schedule 1 and TOU rider (2026 compliance tariff); riders +3–20%; taxes 7–10% on both fuels; Enbridge GS ×0.92–1.10</td></tr>
+        <tr><td>Not modeled</td><td>Cooling (identical); duct losses (identical); PV self-consumption (would lower the heat pump's effective price somewhat); equipment replacement beyond 20 years</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="plnotes">
+      <li>The 35 °F row of the Daikin table (57.3 MBh) looks like a typo and was not used.</li>
+      <li>Synthetic weather slightly under-represents cooling degree days (1,280 vs 1,420 normal). Cooling does not affect this comparison.</li>
+      <li>The open items still stand: a permit Manual J/S/D on the final plan, the 2,820 vs 3,200 ft² floor area, and Daikin's 3 t minimum capacity for the lower zone.</li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="dfsrc">
+    <h2 id="dfsrc">Sources</h2>
+    <ul class="plnotes">
+      <li><a href="https://pscdocs.utah.gov/electric/26docs/26035T08/346341Trf8-5-2026.pdf">RMP Schedule 1 compliance tariff after the 7/31/2026 GRC order</a> · <a href="https://pscdocs.utah.gov/electric/25docs/25035T12/342286Trf10-15-2025.pdf">RMP Schedule 1, 12/1/2025</a> · <a href="https://openei.org/IURDB/rate/view/69c30f2893a800cd5603da5c">OpenEI — Schedule 1 TOU (adjustments)</a></li>
+      <li><a href="https://pscdocs.utah.gov/gas/26docs/2605710/345129EGUExhbt1.08PrpsdTrfShts5-1-2026.pdf">Enbridge Gas Utah GS rate sheet, 5/2026</a> · <a href="https://pscdocs.utah.gov/gas/26docs/2605710/3459872605710and2605711o6-30-2026.pdf">PSC order, 6/30/2026</a></li>
+      <li><a href="https://homeenergybasics.com/heat-pumps/states/ut">Utah heat-pump rebates 2026 (Wattsmart, ThermWise, HEAR status)</a> · <a href="https://form.jotform.com/252716777729170">RMP residential HVAC rebate form (dual-fuel requirements)</a> · <a href="https://energy.utah.gov/?p=5156">Utah OED — Home Energy Rebates on hold</a></li>
+      <li><a href="https://daikincomfort.com/docs/default-source/fit-aurora-heat-pump-dh9vs/ss-dh9vs-r32.pdf">Daikin DH9VS spec sheet (expanded heating data)</a> · <a href="https://www.swenergy.org/dual-fuel-heat-pumps-case-study/">SWEEP — Utah dual-fuel programs</a> · <a href="https://www.weather.gov/slc/climatebook">NWS Salt Lake City Climate Book</a></li>
+    </ul>
+  </section>
+  <footer>Dual fuel vs heat pump only, 12/14/2026. Planning model, not a permit Manual J. Prices and rebates change, so re-check them at contract.</footer>
+</div>
+</div>
+</body>
+</html>
