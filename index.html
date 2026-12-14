@@ -278,7 +278,9 @@ th[aria-sort="ascending"] .sarrow,th[aria-sort="descending"] .sarrow{opacity:1;c
     <a href="#windows" data-t="wd">Windows &amp; doors</a>
     <a href="#hvac" data-t="hvac">Ductless (superseded)</a>
     <a href="#ducted" data-t="ducted">Ducted heat pump</a>
+    <a href="#dualfuel" data-t="dualfuel">Dual fuel vs HP only</a>
   </nav>
+<div id="view-dualfuel" hidden><p class="lede" style="padding:24px 0">Loading… If this does not load, open <a href="dualfuel.html">dualfuel.html</a>.</p></div>
 <div id="view-wd">
   <header class="top">
     <h1>Window &amp; door bid comparison</h1>
@@ -1206,12 +1208,23 @@ document.getElementById('view-hvac').addEventListener('click', e => {
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!document.getElementById('view-hvac').hidden) drawSummary(); }, 120); });
 
 /* ---------- tabs ---------- */
-const TITLES = {wd:"Window & Door Bids", hvac:"Heat Pump Bids", ducted:"Ducted Heat Pump"};
+const TITLES = {wd:"Window & Door Bids", hvac:"Heat Pump Bids", ducted:"Ducted Heat Pump", dualfuel:"Dual Fuel vs Heat Pump Only"};
+let dfLoaded = false;
+function loadDualFuel(){
+  if (dfLoaded) return; dfLoaded = true;
+  fetch('dualfuel.html').then(r => r.text()).then(h => {
+    const d = new DOMParser().parseFromString(h, 'text/html');
+    const st = d.getElementById('df-style'); if (st) document.head.appendChild(st);
+    document.getElementById('view-dualfuel').innerHTML = d.getElementById('dualfuel-content').outerHTML;
+  }).catch(() => { dfLoaded = false; });
+}
 function route(){
-  const t = location.hash === "#hvac" ? "hvac" : location.hash === "#ducted" ? "ducted" : "wd";
+  const t = location.hash === "#hvac" ? "hvac" : location.hash === "#ducted" ? "ducted" : location.hash === "#dualfuel" ? "dualfuel" : "wd";
   document.getElementById('view-wd').hidden = t !== "wd";
   document.getElementById('view-hvac').hidden = t !== "hvac";
   document.getElementById('view-ducted').hidden = t !== "ducted";
+  document.getElementById('view-dualfuel').hidden = t !== "dualfuel";
+  if (t === "dualfuel") loadDualFuel();
   document.querySelectorAll('.apptabs a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t ? "page" : "false"));
   document.title = TITLES[t];
   if (t === "hvac") drawAll(); else window.dispatchEvent(new Event('resize'));
