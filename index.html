@@ -279,7 +279,9 @@ th[aria-sort="ascending"] .sarrow,th[aria-sort="descending"] .sarrow{opacity:1;c
     <a href="#hvac" data-t="hvac">Ductless (superseded)</a>
     <a href="#ducted" data-t="ducted">Ducted heat pump</a>
     <a href="#dualfuel" data-t="dualfuel">Dual fuel vs HP only</a>
+    <a href="#model" data-t="model">3D model</a>
   </nav>
+<div id="view-model" hidden><iframe id="model-frame" title="Interactive 3D model of the Skyline remodel" allow="fullscreen" style="display:block;width:100%;height:calc(100vh - 130px);min-height:560px;border:1px solid var(--line);border-radius:var(--radius);margin:16px 0 8px"></iframe><p class="lede"><a href="model3d.html">Open the 3D model full screen</a></p></div>
 <div id="view-dualfuel" hidden><p class="lede" style="padding:24px 0">Loading… If this does not load, open <a href="dualfuel.html">dualfuel.html</a>.</p></div>
 <div id="view-wd">
   <header class="top">
@@ -1208,7 +1210,7 @@ document.getElementById('view-hvac').addEventListener('click', e => {
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!document.getElementById('view-hvac').hidden) drawSummary(); }, 120); });
 
 /* ---------- tabs ---------- */
-const TITLES = {wd:"Window & Door Bids", hvac:"Heat Pump Bids", ducted:"Ducted Heat Pump", dualfuel:"Dual Fuel vs Heat Pump Only"};
+const TITLES = {wd:"Window & Door Bids", hvac:"Heat Pump Bids", ducted:"Ducted Heat Pump", dualfuel:"Dual Fuel vs Heat Pump Only", model:"Skyline Remodel in 3D"};
 let dfLoaded = false;
 function loadDualFuel(){
   if (dfLoaded) return; dfLoaded = true;
@@ -1219,12 +1221,14 @@ function loadDualFuel(){
   }).catch(() => { dfLoaded = false; });
 }
 function route(){
-  const t = location.hash === "#hvac" ? "hvac" : location.hash === "#ducted" ? "ducted" : location.hash === "#dualfuel" ? "dualfuel" : "wd";
+  const t = location.hash === "#hvac" ? "hvac" : location.hash === "#ducted" ? "ducted" : location.hash === "#dualfuel" ? "dualfuel" : location.hash === "#model" ? "model" : "wd";
   document.getElementById('view-wd').hidden = t !== "wd";
   document.getElementById('view-hvac').hidden = t !== "hvac";
   document.getElementById('view-ducted').hidden = t !== "ducted";
   document.getElementById('view-dualfuel').hidden = t !== "dualfuel";
   if (t === "dualfuel") loadDualFuel();
+  document.getElementById('view-model').hidden = t !== "model";
+  if (t === "model" && !document.getElementById('model-frame').src) document.getElementById('model-frame').src = "model3d.html";
   document.querySelectorAll('.apptabs a').forEach(a => a.setAttribute('aria-current', a.dataset.t === t ? "page" : "false"));
   document.title = TITLES[t];
   if (t === "hvac") drawAll(); else window.dispatchEvent(new Event('resize'));
